@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0d">
+  <meta name="description" content="A structured reasoning challenge across patterns, logic, numbers, language and spatial thinking.">
+  <title>MENTAL — Reasoning Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mental home"><span class="brand-mark">M</span><span>MENTAL<span class="brand-dot">.</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> REASONING LAB <span class="top-divider">/</span> <span id="top-status">READY</span></div>
+    <button class="quiet-button" id="about-button" type="button">ABOUT THE TEST <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="screen intro-screen active" id="intro-screen">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THINK CLEARER. THINK DEEPER.</div>
+        <h1>How far can<br>your thinking <span>go?</span></h1>
+        <p class="intro-lead">A multi-domain reasoning challenge designed to explore how you recognize patterns, solve problems and connect ideas.</p>
+        <div class="intro-actions">
+          <button class="primary-button" id="begin-button" type="button">Begin assessment <span>→</span></button>
+          <span class="micro-note">No account. No personal data. Just your thinking.</span>
+        </div>
+        <div class="trust-note"><span class="info-icon">i</span> This is an informal reasoning assessment, not a clinically validated IQ test.</div>
+      </div>
+      <div class="intro-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+        <div class="visual-core"><div class="core-grid"></div><div class="core-symbol">M<span>+</span></div></div>
+        <div class="orbit-node node-a">01</div><div class="orbit-node node-b">02</div><div class="orbit-node node-c">03</div>
+        <div class="visual-caption"><span>COGNITIVE EXPLORATION</span><span>VOL. 001 — 2026</span></div>
+      </div>
+      <div class="intro-bottom">
+        <div class="stat"><strong>25</strong><span>QUESTIONS</span></div><div class="stat"><strong>5</strong><span>REASONING AREAS</span></div><div class="stat"><strong>~20</strong><span>MINUTES</span></div>
+        <div class="bottom-right">BUILT FOR CURIOSITY <span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="screen setup-screen" id="setup-screen">
+      <div class="section-kicker">01 / CONFIGURATION</div>
+      <div class="setup-heading"><h2>Set your<br><span>conditions.</span></h2><p>Choose how you want to approach the assessment. Your results are calculated from your answers, not your settings.</p></div>
+      <div class="setup-panel">
+        <div class="setting-row"><div><span class="setting-index">A</span><div><h3>Time limit</h3><p>Choose a pace that works for you.</p></div></div><div class="choice-group" role="group" aria-label="Time limit"><button class="choice active" data-mode="timed" type="button">Timed <small>20 MIN</small></button><button class="choice" data-mode="relaxed" type="button">Untimed <small>NO CLOCK</small></button></div></div>
+        <div class="setting-row"><div><span class="setting-index">B</span><div><h3>Question flow</h3><p>Move through all five reasoning areas.</p></div></div><div class="setting-summary"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span><span>25 QUESTIONS · MIXED ORDER</span></div></div>
+        <div class="setting-row"><div><span class="setting-index">C</span><div><h3>Scoring</h3><p>Every question carries equal weight.</p></div></div><div class="setting-summary"><span class="score-mark">✓</span><span>ACCURACY OVER SPEED</span></div></div>
+      </div>
+      <div class="setup-footer"><button class="text-button" id="back-intro" type="button">← Back</button><button class="primary-button" id="start-test" type="button">Start 25 questions <span>→</span></button></div>
+    </section>
+
+    <section class="screen test-screen" id="test-screen">
+      <div class="test-topline"><div class="section-kicker">REASONING ASSESSMENT <span>/</span> <span id="question-count">01 OF 25</span></div><div class="timer" id="timer"><span class="timer-dot"></span><span id="timer-value">20:00</span></div></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="test-layout">
+        <aside class="test-sidebar"><div class="sidebar-label">YOUR PROGRESS</div><div class="progress-number"><strong id="progress-number">01</strong><span> / 25</span></div><div class="category-list" id="category-list"></div><div class="sidebar-tip"><span>✳</span><p>Take a breath. Read each question carefully. Trust your reasoning.</p></div></aside>
+        <article class="question-area">
+          <div class="question-meta"><span class="category-tag" id="category-tag">PATTERN RECOGNITION</span><span class="difficulty" id="difficulty">LEVEL 01</span></div>
+          <h2 id="question-title">Find the next item in the sequence.</h2>
+          <p class="question-instruction" id="question-instruction">Choose the answer that best completes the pattern.</p>
+          <div class="question-visual" id="question-visual"></div>
+          <div class="answer-grid" id="answer-grid"></div>
+          <div class="question-footer"><button class="text-button" id="previous-button" type="button">← Previous</button><div class="answer-hint" id="answer-hint">SELECT ONE ANSWER</div><button class="primary-button next-button" id="next-button" type="button" disabled>Next question <span>→</span></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen results-screen" id="results-screen">
+      <div class="results-head"><div class="section-kicker">ASSESSMENT COMPLETE / REPORT 001</div><div class="results-badge"><span>✳</span> YOUR RESULTS</div></div>
+      <div class="results-hero"><div><p class="result-overline">YOUR REASONING SCORE</p><div class="score-display"><strong id="score-percent">0</strong><span>%</span></div><p class="score-caption" id="score-caption">A snapshot of your performance across this set.</p></div><div class="score-ring" id="score-ring"><div><strong id="correct-count">0/25</strong><span>CORRECT</span></div></div></div>
+      <div class="results-grid"><div class="results-main"><div class="result-section-head"><h3>Performance by domain</h3><span>ACCURACY</span></div><div id="domain-results" class="domain-results"></div><div class="result-section-head review-head"><h3>Answer review</h3><span id="review-count">25 ITEMS</span></div><div id="answer-review" class="answer-review"></div></div>
+        <aside class="results-side"><div class="insight-card"><span class="insight-icon">✳</span><span class="insight-label">YOUR STRONGEST AREA</span><h3 id="strongest-area">—</h3><p id="strongest-copy">Your highest-scoring domain in this assessment.</p></div><div class="insight-card muted-card"><span class="insight-label">KEEP EXPLORING</span><h3 id="growth-area">—</h3><p id="growth-copy">Every skill can improve with practice and exposure to new problems.</p></div><button class="primary-button retake-button" id="retake-button" type="button">Retake assessment <span>↻</span></button><button class="text-button print-button" id="print-button" type="button">Print results ↗</button></aside>
+      </div>
+      <p class="disclaimer"><strong>Important:</strong> This score reflects performance on this original, unnormed question set only. It is not an IQ score, diagnosis, or substitute for a professionally administered, standardized intelligence test. Results are not compared with an age-based population sample.</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="about-modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="close-modal" aria-label="Close" type="button">×</button><div class="section-kicker">A NOTE ON MEASUREMENT</div><h2 id="modal-title">Curiosity, with<br><span>honest scoring.</span></h2><p>This experience contains original questions across five reasoning domains. It can help you explore how you approach different problem types.</p><p>A scientifically valid IQ assessment requires validated items, representative norm samples, controlled administration and reliability studies. This site does not have those things, so it does not convert your result into an IQ number or percentile.</p><button class="primary-button" id="modal-ok" type="button">Understood <span>→</span></button></div></div>
+  <footer class="site-footer"><span>MENTAL<span class="brand-dot">.</span> © 2026</span><span>THINKING IS A PRACTICE.</span><a href="#" id="footer-about">METHODOLOGY ↗</a></footer>
+</body>
+</html>
